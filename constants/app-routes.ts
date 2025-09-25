@@ -3,5 +3,9 @@ export const APP_ROUTES = {
   settings: "/settings",
   profile: "/profile",
   login: "/login",
-  register: "/register"
+  register: "/register",
+  forgotPassword: "/forgot-password",
+  resetPassword: "/reset-password",
+  notFound: "/404",
+  home: "/",
 }

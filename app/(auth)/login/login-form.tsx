@@ -11,6 +11,7 @@ import { loginFormSchema, LoginFormValues } from "@/lib/form/validation"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { IconBrandFacebook, IconBrandGoogle } from "@tabler/icons-react"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { useTransition } from "react"
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
@@ -24,6 +25,7 @@ export function LoginForm() {
       password: ""
     }
   })
+  const router = useRouter();
 
   async function onSubmit(values: LoginFormValues) {
     startTransition(async () => {
@@ -31,6 +33,7 @@ export function LoginForm() {
       if(data.success){
         toast.success(data.message)
          form.reset();
+         router.push(APP_ROUTES.dashboard);
       }else{
          toast.error(data.message);
       }
@@ -67,7 +70,7 @@ export function LoginForm() {
             <div className="flex items-center">
               <Label htmlFor="password">Password</Label>
               <Link
-                href="forgot-password"
+                href={APP_ROUTES.forgotPassword}
                 className="ml-auto text-sm underline-offset-4 hover:underline"
               >
                 Forgot your password?
@@ -78,23 +81,25 @@ export function LoginForm() {
               name="password"
               placeholder=""
               required
-              label=""
+             
               type="password"
             />
           </div>
 
           <Button type="submit" className="w-full">
-            {isPending ?  "Loading..." : "Login"}
+            {isPending ?  "Logging in..." : "Login"}
           </Button>
           <div className="after:border-border relative text-center text-sm after:absolute after:inset-0 after:top-1/2 after:z-0 after:flex after:items-center after:border-t">
             <span className="bg-background text-muted-foreground relative z-10 px-2">
               Or continue with
             </span>
           </div>
+          {/* TODO: Implement Facebook login functionality */}
           <Button variant="outline" className="w-full">
             <IconBrandFacebook />
             Login with Facebook
           </Button>
+          {/* TODO: Implement Google login functionality */}
           <Button variant="outline" className="w-full">
             <IconBrandGoogle />
             Login with Google
